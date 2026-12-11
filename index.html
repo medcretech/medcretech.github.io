@@ -960,8 +960,8 @@ function rendreFact(){
   function tete(cols){var tr=el("tr");cols.forEach(function(c){tr.appendChild(el("th",{class:c[1]||"",text:c[0]}))});h.appendChild(tr)}
   if(FF.onglet==="afacturer"){
     tete((peutEcrire?[[""]]:[]).concat([["Client"],["Mission"],["Montant HT","r"],["Déjà facturé","r"],["Reste à facturer","r"]],peutEcrire?[[""]]:[]));
-    AF.sort(triAF()).forEach(function(m){var r=resteAFacturer(m);t+=r;var cc=el("input",{type:"checkbox","aria-label":"Sélectionner"});cc.checked=!!FF.sel[m.id];cc.addEventListener("click",function(e){e.stopPropagation();FF.sel[m.id]=cc.checked;majSel()});var bg=m.facturePar?el("span",{class:"s",text:"Facturée par "+m.facturePar}):el("button",{class:"btn petit",type:"button",text:"Générer la facture"});if(m.facturePar)cc=null;else bg.addEventListener("click",function(e){e.stopPropagation();ouvrirFacture([m])});
-      var tr=el("tr",{class:"clic"},peutEcrire?el("td",null,cc):null,el("td",null,el("div",{class:"cl"},logo(m.client),el("div",null,el("b",{text:m.client||""}),m.payeur&&m.payeur!==m.client?el("span",{class:"s",text:"facturé à "+m.payeur}):null))),el("td",null,m.intitule||"",m.aConfirmer?el("span",{class:"conf",text:"à confirmer"}):null,m.continu?el("span",{class:"cont",text:"en continu, "+tnd(num(m.mensuel))+" par mois"}):null,periodeDue(m)?el("span",{class:"s",title:REGLE_MOIS,text:"À facturer : "+periodeDue(m)}):null,regles(m).length&&variableReste(m)>0?el("span",{class:"s",text:"dont part variable : "+tnd(variableReste(m))+" TND"}):null),m.continu&&num(m.mensuel)?el("td",{class:"r nb"},tnd(num(m.mensuel))+" par mois",el("span",{class:"s",text:"dû à ce jour : "+tnd(du(m))})):el("td",{class:"r nb",text:tnd(du(m))}),el("td",{class:"r nb",text:tnd(facture(m))}),el("td",{class:"r nb"},tnd(r),facturable(m)<r-0.5?el("span",{class:"s",text:"facturable à ce jour : "+tnd(facturable(m))+(prochaineEch(m)?" · prochaine échéance le "+date(prochaineEch(m).date):"")}):null),peutEcrire?el("td",{class:"nb"},bg):null);
+    AF.sort(triAF()).forEach(function(m){var r=resteAFacturer(m);t+=r;var cc=el("input",{type:"checkbox","aria-label":"Sélectionner"});cc.checked=!!FF.sel[m.id];cc.addEventListener("click",function(e){e.stopPropagation();FF.sel[m.id]=cc.checked;majSel()});var bg=el("button",{class:"btn petit",type:"button",text:"Générer la facture"});bg.addEventListener("click",function(e){e.stopPropagation();ouvrirFacture([m])});
+      var tr=el("tr",{class:"clic"},peutEcrire?el("td",null,cc):null,el("td",null,el("div",{class:"cl"},logo(m.client),el("div",null,el("b",{text:m.client||""}),m.payeur&&m.payeur!==m.client?el("span",{class:"s",text:"facturé à "+m.payeur}):null))),el("td",null,m.intitule||"",m.aConfirmer?el("span",{class:"conf",text:"à confirmer"}):null,m.continu?el("span",{class:"cont",text:"en continu, "+tnd(num(m.mensuel))+" par mois"}):null,m.facturePar?el("span",{class:"s",text:"facturée par "+m.facturePar}):null,periodeDue(m)?el("span",{class:"s",title:REGLE_MOIS,text:"À facturer : "+periodeDue(m)}):null,regles(m).length&&variableReste(m)>0?el("span",{class:"s",text:"dont part variable : "+tnd(variableReste(m))+" TND"}):null),m.continu&&num(m.mensuel)?el("td",{class:"r nb"},tnd(num(m.mensuel))+" par mois",el("span",{class:"s",text:"dû à ce jour : "+tnd(du(m))})):el("td",{class:"r nb",text:tnd(du(m))}),el("td",{class:"r nb",text:tnd(facture(m))}),el("td",{class:"r nb"},tnd(r),facturable(m)<r-0.5?el("span",{class:"s",text:"facturable à ce jour : "+tnd(facturable(m))+(prochaineEch(m)?" · prochaine échéance le "+date(prochaineEch(m).date):"")}):null),peutEcrire?el("td",{class:"nb"},bg):null);
       tr.addEventListener("click",function(){ouvrirMission(m.id)});tb.appendChild(tr)});
     if(tb.firstChild)tb.appendChild(el("tr",{class:"total"},peutEcrire?el("td"):null,el("td",{text:"Total"}),el("td",{colspan:"3"}),el("td",{class:"r nb",text:tnd(t)}),peutEcrire?el("td"):null));
     majSel();$("ff-cpt").textContent=AF.length+" missions · "+court(t)+" TND";
@@ -1009,7 +1009,7 @@ function triAF(){var k=FF.tri;
   if(k==="date-asc")return function(x,y){return String(x.debut||"9").localeCompare(String(y.debut||"9"))};
   if(k==="client")return function(x,y){return String(x.client||"").localeCompare(String(y.client||""),"fr")};
   return function(x,y){return resteAFacturer(y)-resteAFacturer(x)}}
-function majSel(){var n=missions.filter(function(m){return FF.sel[m.id]&&!m.facturePar&&resteAFacturer(m)>0}).length,b=$("ff-gen");b.hidden=!(peutEcrire&&n>0&&FF.onglet==="afacturer");b.textContent="Générer la facture de la sélection ("+n+")"}
+function majSel(){var n=missions.filter(function(m){return FF.sel[m.id]&&resteAFacturer(m)>0}).length,b=$("ff-gen");b.hidden=!(peutEcrire&&n>0&&FF.onglet==="afacturer");b.textContent="Générer la facture de la sélection ("+n+")"}
 function f3(v){return (Math.round((v||0)*1000)/1000).toFixed(3).replace(".",",")}
 function enLettres(n){
   var u=["","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"],d=["","","vingt","trente","quarante","cinquante","soixante","soixante","quatre-vingt","quatre-vingt"];
@@ -1041,8 +1041,6 @@ function rendrePnum(){var z=$("pnum");if(!z)return;vider(z);var ns=numeroSuivant
       db.collection("numeros").doc(n2).set({num:n2,par:moi||"",le:auj(),pour:pr}).then(function(){noter("Numéro de facture "+n2+" pris"+(pr?" pour "+pr:""))}).catch(function(){bt.disabled=false;bt.textContent="Refusé"})});
     bloc.appendChild(el("div",{class:"act"},ip,bt))}
   z.appendChild(bloc);
-  var hors=uniq(missions.filter(function(m){return m.facturePar&&!m.classee}).map(function(m){return m.facturePar}));
-  if(hors.length)z.appendChild(el("div",{class:"palerte",text:hors.join(" et ")+(hors.length>1?" établissent":" établit")+" aussi des factures hors de la plateforme, avec la même numérotation. Vérifiez le dernier numéro utilisé avant de prendre celui-ci."}));
   var att=numeros.filter(function(r){return !numEnFacture(r.num||r.id)}).sort(function(a,b){return String(a.num||a.id).localeCompare(String(b.num||b.id),"fr",{numeric:true})});
   if(att.length){var rv=el("div",{class:"resv"},el("div",{style:"border:0;padding-top:0",text:"Numéros pris, facture pas encore dans le suivi :"}));
     att.forEach(function(r){var l=el("div",null,el("b",{text:r.num||r.id}),el("span",{text:[r.par,r.pour,r.le?"le "+date(r.le):""].filter(Boolean).join(" · ")}));
@@ -1242,8 +1240,8 @@ function ouvrirMission(id){
   var bf=el("div",{class:"fact"},el("h3",{text:"Factures"})),zone=el("div");
   facts(m).forEach(function(f){zone.appendChild(ligneFact(f,m.continu))});bf.appendChild(zone);
   if(peutEcrire){bf.appendChild(el("button",{type:"button",class:"btn petit",text:"Ajouter une facture",on:{click:function(){zone.appendChild(ligneFact(null,m.continu))}}}));
-    if(!neuf&&!m.facturePar)bf.appendChild(el("button",{type:"button",class:"btn petit",style:"margin-left:8px",text:"Générer une facture",on:{click:function(){$("dlg").close();ouvrirFacture([m])}}}))}
-  if(m.facturePar)bf.appendChild(el("div",{class:"vide",text:"Les factures de cette mission sont établies par "+m.facturePar+". Saisissez-les ici quand vous avez leur numéro et leur date."}));
+    if(!neuf)bf.appendChild(el("button",{type:"button",class:"btn petit",style:"margin-left:8px",text:"Générer une facture",on:{click:function(){$("dlg").close();ouvrirFacture([m])}}}))}
+  if(m.facturePar)bf.appendChild(el("div",{class:"vide",text:"Factures établies par "+m.facturePar+"."}));
   else if(!facts(m).length)bf.appendChild(el("div",{class:"vide",text:"Aucune facture."}));
   frm.appendChild(bf);
   var bv=el("div",{class:"fact"},el("h3",{text:"Partie variable"})),zr=el("div"),zres=el("div"),noteV=el("input",{type:"text",class:"vnote",placeholder:"Conditions : barème à confirmer, fenêtre d'attribution, plafond…","aria-label":"Conditions de la partie variable"});noteV.value=m.variableNote||"";if(!peutEcrire)noteV.disabled=true;
@@ -1377,7 +1375,7 @@ $("f-tri").addEventListener("change",function(){var p=this.value.split(":");F.tr
 $("ff-tri").addEventListener("change",function(){FF.tri=this.value;rendreFact()});
 function choixP(){P.an=$("p-an").value;P.mois=P.an?$("p-mois").value:"";try{localStorage.setItem("periode",JSON.stringify(P))}catch(e){}tout()}
 $("p-an").addEventListener("change",choixP);$("p-mois").addEventListener("change",choixP);
-$("ff-gen").addEventListener("click",function(){var ms=missions.filter(function(m){return FF.sel[m.id]&&!m.facturePar&&resteAFacturer(m)>0});if(ms.length)ouvrirFacture(ms)});
+$("ff-gen").addEventListener("click",function(){var ms=missions.filter(function(m){return FF.sel[m.id]&&resteAFacturer(m)>0});if(ms.length)ouvrirFacture(ms)});
 $("f-raz").addEventListener("click",function(){razF();rendreMissions()});
 $("f-sansm").addEventListener("change",function(){F.sansMontant=this.checked;rendreMissions()});
 $("ff-client").addEventListener("change",function(){FF.client=this.value;rendreFact()});
