@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi des prospects AFC</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://ocsewpzuyrtwvhtnokgo.supabase.co wss://ocsewpzuyrtwvhtnokgo.supabase.co; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="symbole.svg" type="image/svg+xml">
+<link rel="preload" href="source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<!-- connexion -->
+<div id="entree">
+  <form id="f-entree" class="porte" novalidate>
+    <div class="marques"><img src="symbole.svg" alt="Medcretech" width="83" height="40"><img src="afc.png" alt="AFC, intermédiaire en bourse" width="97" height="48"></div>
+    <h1 id="e-titre">Suivi des prospects AFC</h1>
+    <p id="e-texte">Connectez-vous avec l’adresse e-mail qui a été autorisée.</p>
+    <label id="e-l-email">Adresse e-mail<input id="e-email" type="email" autocomplete="username" required></label>
+    <label id="e-l-passe">Mot de passe<input id="e-passe" type="password" autocomplete="current-password" minlength="8"></label>
+    <button class="btn fort" id="e-ok" type="submit">Se connecter</button>
+    <p id="e-msg" role="status"></p>
+    <div class="liens"><button type="button" class="lien" id="e-mode">Première visite ? Créer mon compte</button><button type="button" class="lien" id="e-oubli">Mot de passe oublié</button></div>
+  </form>
+</div>
+
+<!-- application -->
+<div id="app" hidden>
+  <header class="tete">
+    <a class="marque" href="#jour" aria-label="Suivi des prospects AFC, accueil"><img src="symbole.svg" alt="" width="42" height="20"><span>Prospects AFC</span></a>
+    <nav id="nav" aria-label="Vues">
+      <a href="#jour" data-v="jour">Aujourd’hui</a>
+      <a href="#prospects" data-v="prospects">Prospects</a>
+      <a href="#pipeline" data-v="pipeline">Pipeline</a>
+      <a href="#listes" data-v="listes">Listes</a>
+    </nav>
+    <label class="cherche"><span class="sr">Rechercher un prospect</span><input id="q" type="search" placeholder="Nom, société, fonction" autocomplete="off"><kbd>/</kbd></label>
+    <button id="compte" class="moi" type="button" aria-haspopup="menu" aria-expanded="false"></button>
+  </header>
+  <main id="vue" tabindex="-1"></main>
+</div>
+
+<aside id="fiche" hidden aria-label="Fiche du prospect"></aside>
+<div id="menu" class="menu" role="menu" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript>Ce suivi a besoin de JavaScript pour s’afficher.</noscript>
+
+<script src="supabase-2.121.0.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
